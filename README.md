@@ -1,5 +1,7 @@
 # koseizu
 
+日本語 | [English](README.en.md)
+
 Generate editable SVG architecture diagrams from Docker Compose, Kubernetes and Cloudflare Wrangler files. Download [the standalone editor](editor/index.html), open the file in your browser, then drop in a manifest. The Go CLI and the WebAssembly editor use the same renderer. No account or upload is required.
 
 Docker Compose・Kubernetes の YAML と Cloudflare Workers の Wrangler 設定から、アイコンと接続線の付いた構成図を生成します。ブラウザでも CLI でも動作し、生成と編集に AI、API キー、Docker デーモン、クラスタ接続は不要です。
