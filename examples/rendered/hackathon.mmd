@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph g_cluster ["k3s / demo"]
+    subgraph g_app ["Backend"]
+      k_demo_Deployment_api["Go API · Deployment"]
+      k_demo_Service_api(["API · Service · 80 → 8080"])
+    end
+    k_demo_IngressRoute_edge("Traefik · IngressRoute")
+  end
+  subgraph g_data ["Data services"]
+    x_cache[("Redis")]
+    x_db[("PostgreSQL")]
+    x_files[("Object Storage")]
+  end
+  subgraph g_edge ["Cloudflare"]
+    x_pages["Pages"]
+    x_tunnel("Tunnel")
+  end
+  x_browser(["Browser"])
+  k_demo_Deployment_api -->|"Cache"| x_cache
+  k_demo_Deployment_api <-->|"SQL"| x_db
+  k_demo_Deployment_api -->|"S3 API"| x_files
+  k_demo_IngressRoute_edge -->|"/api :80"| k_demo_Service_api
+  k_demo_Service_api -->|"selector"| k_demo_Deployment_api
+  x_browser -->|"Web UI"| x_pages
+  x_browser -->|"HTTPS"| x_tunnel
+  x_tunnel --> k_demo_IngressRoute_edge
+  style g_app fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_cluster fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_data fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_edge fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  classDef tile fill:#087cb9,stroke:#09669a,color:#ffffff
+  class k_demo_Deployment_api,k_demo_IngressRoute_edge,k_demo_Service_api,x_browser,x_cache,x_db,x_files,x_pages,x_tunnel tile

@@ -1,0 +1,23 @@
+architecture-beta
+  group g_cloud(cloud)[Cloudflare]
+  service cf_r2_photos(disk)[写真の本体 · R2] in g_cloud
+  service cf_worker_upload(server)[画像受付 · Worker] in g_cloud
+  group g_async(cloud)[保存後の非同期処理] in g_cloud
+  service cf_d1_gallery(database)[写真の一覧 · D1] in g_async
+  service cf_queue_events(server)[作成イベント · Queues] in g_async
+  service cf_queue_failed(server)[失敗用キュー · Queues] in g_async
+  service cf_worker_indexer(server)[一覧の更新 · Worker] in g_async
+  service x_user(internet)[投稿者]
+  %% cf_queue_events -.-> cf_queue_failed : 再試行上限
+  cf_queue_events:R --> L:cf_queue_failed
+  %% cf_queue_events -.-> cf_worker_indexer : 配信
+  cf_queue_events:R --> L:cf_worker_indexer
+  %% cf_r2_photos -.-> cf_queue_events : 作成通知
+  cf_r2_photos:R --> L:cf_queue_events
+  %% cf_worker_indexer --> cf_d1_gallery : DB
+  cf_worker_indexer:R --> L:cf_d1_gallery
+  %% cf_worker_upload --> cf_r2_photos : FILES
+  cf_worker_upload:R --> L:cf_r2_photos
+  %% x_user --> cf_worker_upload : HTTPS
+  x_user:R --> L:cf_worker_upload
+  align column cf_queue_failed cf_worker_indexer

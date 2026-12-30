@@ -1,0 +1,27 @@
+architecture-beta
+  group g_cluster(cloud)[k3s / campus]
+  group g_front(cloud)[Web] in g_cluster
+  service k_campus_Deployment_web(internet)[受付画面 · Deployment] in g_front
+  service k_campus_Service_web(server)[web · Service · 80 → 80] in g_front
+  group g_signup(cloud)[申込処理] in g_cluster
+  service k_campus_Deployment_api(server)[Go API · Deployment] in g_signup
+  service k_campus_Service_api(server)[api · Service · 80 → 8080] in g_signup
+  group g_storage(cloud)[データベース] in g_cluster
+  service k_campus_Service_db(server)[db · Service · 5432 → 5432] in g_storage
+  service k_campus_StatefulSet_db(database)[PostgreSQL · StatefulSet] in g_storage
+  service k_campus_Ingress_edge(cloud)[Traefik · Ingress] in g_cluster
+  service x_user(internet)[申込者]
+  %% k_campus_Deployment_api --> k_campus_Service_db : SQL
+  k_campus_Deployment_api:R --> L:k_campus_Service_db
+  %% k_campus_Ingress_edge --> k_campus_Service_api : /api :80
+  k_campus_Ingress_edge:R --> L:k_campus_Service_api
+  %% k_campus_Ingress_edge --> k_campus_Service_web : / :80
+  k_campus_Ingress_edge:R --> L:k_campus_Service_web
+  %% k_campus_Service_api --> k_campus_Deployment_api : selector
+  k_campus_Service_api:R --> L:k_campus_Deployment_api
+  %% k_campus_Service_db --> k_campus_StatefulSet_db : selector
+  k_campus_Service_db:R --> L:k_campus_StatefulSet_db
+  %% k_campus_Service_web --> k_campus_Deployment_web : selector
+  k_campus_Service_web:R --> L:k_campus_Deployment_web
+  %% x_user --> k_campus_Ingress_edge : HTTPS
+  x_user:R --> L:k_campus_Ingress_edge

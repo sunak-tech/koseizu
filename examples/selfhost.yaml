@@ -1,0 +1,32 @@
+# 作例として Traefik 経由で受付画面と API を公開。
+# API と DB の間の SQL 接続はアプリ仕様であり selector から推測しない。
+nodes:
+  x_user: 申込者
+icons:
+  x_user: internet
+  k_campus_Deployment_web: browser
+  k_campus_StatefulSet_db: database
+rename:
+  k_campus_Ingress_edge: Traefik
+  k_campus_Deployment_web: 受付画面
+  k_campus_Deployment_api: Go API
+  k_campus_StatefulSet_db: PostgreSQL
+groups:
+  g_cluster:
+    title: k3s / campus
+    nodes: [k_campus_Ingress_edge]
+  g_front:
+    title: Web
+    parent: g_cluster
+    nodes: [k_campus_Service_web, k_campus_Deployment_web]
+  g_signup:
+    title: 申込処理
+    parent: g_cluster
+    nodes: [k_campus_Service_api, k_campus_Deployment_api]
+  g_storage:
+    title: データベース
+    parent: g_cluster
+    nodes: [k_campus_Service_db, k_campus_StatefulSet_db]
+links:
+  - {from: x_user, to: k_campus_Ingress_edge, label: HTTPS}
+  - {from: k_campus_Deployment_api, to: k_campus_Service_db, label: SQL}

@@ -1,0 +1,11 @@
+{
+  "name": "indexer",
+  "queues": {
+    "consumers": [
+      { "queue": "events", "max_retries": 3, "dead_letter_queue": "failed" }
+    ]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "gallery" }
+  ]
+}

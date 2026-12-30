@@ -1,0 +1,21 @@
+# ブラウザと入口の線だけを追加。その他の接続は2つの Wrangler 設定から取得。
+nodes:
+  x_user: 申込者
+icons:
+  x_user: internet
+rename:
+  cf_worker_form: 受付サイト
+  cf_assets_form: 画面ファイル
+  cf_worker_signup: 申込 API
+  cf_d1_entries: 申込台帳
+  cf_kv_signup_INFO: 開催情報
+groups:
+  g_cloud:
+    title: Cloudflare
+    nodes: [cf_worker_form, cf_assets_form, cf_worker_signup]
+  g_store:
+    title: データの保存先
+    parent: g_cloud
+    nodes: [cf_d1_entries, cf_kv_signup_INFO]
+links:
+  - {from: x_user, to: cf_worker_form, label: HTTPS}

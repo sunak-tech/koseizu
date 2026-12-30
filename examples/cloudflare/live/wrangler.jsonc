@@ -1,0 +1,13 @@
+{
+  // Worker が部屋 ID を選び、Upgrade 要求を対応する Room へ渡す想定。
+  "name": "live",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "Room" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Room"] }
+  ]
+}

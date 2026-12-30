@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph g_cloud ["Cloudflare"]
+    cf_assets_form["画面ファイル · Static Assets"]
+    cf_worker_form["受付サイト · Worker"]
+    cf_worker_signup["申込 API · Worker"]
+    subgraph g_store ["データの保存先"]
+      cf_d1_entries[("申込台帳 · D1")]
+      cf_kv_signup_INFO[("開催情報 · Workers KV")]
+    end
+  end
+  x_user(["申込者"])
+  cf_worker_form -->|"ASSETS"| cf_assets_form
+  cf_worker_form -->|"API"| cf_worker_signup
+  cf_worker_signup -->|"DB"| cf_d1_entries
+  cf_worker_signup -->|"INFO"| cf_kv_signup_INFO
+  x_user -->|"HTTPS"| cf_worker_form
+  style g_cloud fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_store fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  classDef tile fill:#087cb9,stroke:#09669a,color:#ffffff
+  class cf_assets_form,cf_d1_entries,cf_kv_signup_INFO,cf_worker_form,cf_worker_signup,x_user tile

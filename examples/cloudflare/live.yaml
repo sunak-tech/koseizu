@@ -1,0 +1,26 @@
+# WSS は接続開始を表す。WebSocket の受け付けと部屋内への配信は Room 側。
+# SQLite は当該 Durable Object のプライベートなストレージで、別サーバーではない。
+nodes:
+  x_host: 司会者
+  x_players: 参加者
+  x_state: SQLite
+icons:
+  x_host: browser
+  x_players: internet
+  x_state: database
+rename:
+  cf_worker_live: 接続の振り分け
+  cf_assets_live: クイズ画面
+  cf_do_live_Room: 出題と採点
+groups:
+  g_cloud:
+    title: Cloudflare
+    nodes: [cf_worker_live, cf_assets_live]
+  g_room:
+    title: 部屋ごとに1つ
+    parent: g_cloud
+    nodes: [cf_do_live_Room, x_state]
+links:
+  - {from: x_host, to: cf_worker_live, label: WSS}
+  - {from: x_players, to: cf_worker_live, label: WSS}
+  - {from: cf_do_live_Room, to: x_state, label: 進行と得点, arrow: both}

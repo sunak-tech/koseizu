@@ -1,0 +1,7 @@
+{
+  // アップロード先。R2 の通知ルールは Worker の設定とは別に管理する。
+  "name": "upload",
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "photos" }
+  ]
+}

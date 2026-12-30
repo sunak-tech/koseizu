@@ -1,0 +1,7 @@
+* text=auto
+*.go text eol=lf
+*.svg text eol=lf
+*.woff2 binary
+editor/index.html text eol=lf -diff linguist-generated=true
+editor/client/src/samples/* linguist-generated=true
+examples/rendered/* linguist-generated=true

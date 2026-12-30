@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>koseizu | SVG 構成図エディタ</title>
+    <meta name="description" content="Docker Compose、Kubernetes、Wrangler からブラウザ内で構成図を生成。アイコンや接続線を編集し、SVG や PNG で保存できます。" />
+    <meta property="og:title" content="koseizu | SVG 構成図エディタ" />
+    <meta property="og:description" content="構成図のアイコンや配置を保ったまま編集できるローカルエディタ。" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="application/json" id="koseizu-document">null</script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

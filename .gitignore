@@ -1,0 +1,17 @@
+/koseizu
+/dist/
+/archify/
+/archify-preview/
+/demo.mmd
+/*.svg
+/*.html
+/*.png
+/.env
+/.env.*
+/.wrangler/
+/.dev.vars*
+/node_modules/
+*.log
+*.test
+*.wasm
+.DS_Store

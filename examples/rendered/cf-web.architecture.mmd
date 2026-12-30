@@ -1,0 +1,21 @@
+architecture-beta
+  group g_cloud(cloud)[Cloudflare]
+  service cf_assets_form(internet)[画面ファイル · Static Assets] in g_cloud
+  service cf_worker_form(server)[受付サイト · Worker] in g_cloud
+  service cf_worker_signup(server)[申込 API · Worker] in g_cloud
+  group g_store(cloud)[データの保存先] in g_cloud
+  service cf_d1_entries(database)[申込台帳 · D1] in g_store
+  service cf_kv_signup_INFO(database)[開催情報 · Workers KV] in g_store
+  service x_user(internet)[申込者]
+  %% cf_worker_form --> cf_assets_form : ASSETS
+  cf_worker_form:R --> L:cf_assets_form
+  %% cf_worker_form --> cf_worker_signup : API
+  cf_worker_form:R --> L:cf_worker_signup
+  %% cf_worker_signup --> cf_d1_entries : DB
+  cf_worker_signup:R --> L:cf_d1_entries
+  %% cf_worker_signup --> cf_kv_signup_INFO : INFO
+  cf_worker_signup:R --> L:cf_kv_signup_INFO
+  %% x_user --> cf_worker_form : HTTPS
+  x_user:R --> L:cf_worker_form
+  align column cf_assets_form cf_worker_signup
+  align column cf_d1_entries cf_kv_signup_INFO

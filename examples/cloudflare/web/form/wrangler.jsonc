@@ -1,0 +1,12 @@
+{
+  // 構成図用の抜粋。静的ファイルと API はこの Worker で振り分ける。
+  "name": "form",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "services": [
+    { "binding": "API", "service": "signup" }
+  ]
+}

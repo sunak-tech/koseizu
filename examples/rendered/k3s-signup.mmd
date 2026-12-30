@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph g_cluster ["k3s / campus"]
+    subgraph g_front ["Web"]
+      k_campus_Deployment_web["受付画面 · Deployment"]
+      k_campus_Service_web(["web · Service · 80 → 80"])
+    end
+    subgraph g_signup ["申込処理"]
+      k_campus_Deployment_api["Go API · Deployment"]
+      k_campus_Service_api(["api · Service · 80 → 8080"])
+    end
+    subgraph g_storage ["データベース"]
+      k_campus_Service_db(["db · Service · 5432 → 5432"])
+      k_campus_StatefulSet_db[("PostgreSQL · StatefulSet")]
+    end
+    k_campus_Ingress_edge("Traefik · Ingress")
+  end
+  x_user(["申込者"])
+  k_campus_Deployment_api -->|"SQL"| k_campus_Service_db
+  k_campus_Ingress_edge -->|"/api :80"| k_campus_Service_api
+  k_campus_Ingress_edge -->|"/ :80"| k_campus_Service_web
+  k_campus_Service_api -->|"selector"| k_campus_Deployment_api
+  k_campus_Service_db -->|"selector"| k_campus_StatefulSet_db
+  k_campus_Service_web -->|"selector"| k_campus_Deployment_web
+  x_user -->|"HTTPS"| k_campus_Ingress_edge
+  style g_cluster fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_front fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_signup fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_storage fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  classDef tile fill:#087cb9,stroke:#09669a,color:#ffffff
+  class k_campus_Deployment_api,k_campus_Deployment_web,k_campus_Ingress_edge,k_campus_Service_api,k_campus_Service_db,k_campus_Service_web,k_campus_StatefulSet_db,x_user tile

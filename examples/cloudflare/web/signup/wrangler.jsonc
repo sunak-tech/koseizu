@@ -1,0 +1,10 @@
+{
+  // 実アカウントの ID やデプロイ設定を含まない構成図用の例。
+  "name": "signup",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "entries" }
+  ],
+  "kv_namespaces": [
+    { "binding": "INFO" }
+  ]
+}

@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph g_cloud ["Cloudflare"]
+    cf_r2_photos[("写真の本体 · R2")]
+    cf_worker_upload["画像受付 · Worker"]
+    subgraph g_async ["保存後の非同期処理"]
+      cf_d1_gallery[("写真の一覧 · D1")]
+      cf_queue_events["作成イベント · Queues"]
+      cf_queue_failed["失敗用キュー · Queues"]
+      cf_worker_indexer["一覧の更新 · Worker"]
+    end
+  end
+  x_user(["投稿者"])
+  cf_queue_events -.->|"再試行上限"| cf_queue_failed
+  cf_queue_events -.->|"配信"| cf_worker_indexer
+  cf_r2_photos -.->|"作成通知"| cf_queue_events
+  cf_worker_indexer -->|"DB"| cf_d1_gallery
+  cf_worker_upload -->|"FILES"| cf_r2_photos
+  x_user -->|"HTTPS"| cf_worker_upload
+  style g_async fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_cloud fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  classDef tile fill:#087cb9,stroke:#09669a,color:#ffffff
+  class cf_d1_gallery,cf_queue_events,cf_queue_failed,cf_r2_photos,cf_worker_indexer,cf_worker_upload,x_user tile

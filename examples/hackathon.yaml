@@ -1,0 +1,40 @@
+# 発表用の架空の構成。x_ から始まる要素と links はマニフェスト外の情報。
+nodes:
+  x_browser: Browser
+  x_pages: Pages
+  x_tunnel: Tunnel
+  x_cache: Redis
+  x_db: PostgreSQL
+  x_files: Object Storage
+rename:
+  k_demo_IngressRoute_edge: Traefik
+  k_demo_Service_api: API
+  k_demo_Deployment_api: Go API
+icons:
+  x_browser: internet
+  x_pages: server
+  x_tunnel: cloud
+  x_cache: cache
+  x_db: database
+  x_files: disk
+groups:
+  g_edge:
+    title: Cloudflare
+    nodes: [x_pages, x_tunnel]
+  g_cluster:
+    title: k3s / demo
+    nodes: [k_demo_IngressRoute_edge]
+  g_app:
+    title: Backend
+    parent: g_cluster
+    nodes: [k_demo_Service_api, k_demo_Deployment_api]
+  g_data:
+    title: Data services
+    nodes: [x_cache, x_db, x_files]
+links:
+  - {from: x_browser, to: x_pages, label: Web UI}
+  - {from: x_browser, to: x_tunnel, label: HTTPS}
+  - {from: x_tunnel, to: k_demo_IngressRoute_edge}
+  - {from: k_demo_Deployment_api, to: x_cache, label: Cache}
+  - {from: k_demo_Deployment_api, to: x_db, label: SQL, arrow: both}
+  - {from: k_demo_Deployment_api, to: x_files, label: S3 API}

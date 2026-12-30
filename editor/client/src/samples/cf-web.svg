@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="616" viewBox="0 0 944 616" font-family="Arial, 'Noto Sans CJK JP', sans-serif">
+<title>構成図</title><rect id="canvas" width="944" height="616" fill="#fff"/>
+<g id="boundaries">
+<g id="g_cloud"><rect x="242" y="36" width="664" height="544" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(242 36) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="285" y="59" font-size="17" font-weight="500" fill="#253441" text-anchor="start">Cloudflare</text>
+</g>
+<g id="g_store"><rect x="682" y="96" width="200" height="459" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(682 96) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="725" y="119" font-size="17" font-weight="500" fill="#253441" text-anchor="start">データの保存先</text>
+</g>
+</g><g id="connections">
+<g><title>x_user --&gt; cf_worker_form HTTPS</title>
+<path d="M138 317L282 317" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M282 317 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_signup --&gt; cf_kv_signup_INFO INFO</title>
+<path d="M574 450L657 450L657 436L740 436" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M740 436 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_form --&gt; cf_assets_form ASSETS</title>
+<path d="M366 303L428 303L428 198L490 198" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M490 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_form --&gt; cf_worker_signup API</title>
+<path d="M366 331L428 331L428 436L490 436" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M490 436 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_signup --&gt; cf_d1_entries DB</title>
+<path d="M574 422L657 422L657 198L740 198" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M740 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+</g><g id="edgeLabels">
+<rect x="175" y="292" width="62" height="20" fill="#fff"/>
+<text x="206" y="307" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">HTTPS</text>
+<rect x="593" y="425" width="45" height="20" fill="#fff"/>
+<text x="615" y="440" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">INFO</text>
+<rect x="349" y="240" width="72" height="20" fill="#fff"/>
+<text x="385" y="255" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">ASSETS</text>
+<rect x="442" y="411" width="35" height="20" fill="#fff"/>
+<text x="459" y="426" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">API</text>
+<rect x="600" y="397" width="30" height="20" fill="#fff"/>
+<text x="615" y="412" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">DB</text>
+</g><g id="resources">
+<g id="cf_assets_form" transform="translate(532 198)"><title>画面ファイル · Static Assets</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="20" width="54" height="44" rx="4"/><path d="M15 32H69 M28 43H55 M28 52H44"/><path stroke-width="3" d="M22 26h.1 M28 26h.1 M34 26h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">画面ファイル</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Static Assets</text>
+</g>
+<g id="cf_d1_entries" transform="translate(782 198)"><title>申込台帳 · D1</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="42" cy="23" rx="22" ry="8"/><path d="M20 23V61C20 72 64 72 64 61V23 M20 36C20 47 64 47 64 36 M20 49C20 60 64 60 64 49"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込台帳</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">D1</text>
+</g>
+<g id="cf_kv_signup_INFO" transform="translate(782 436)"><title>開催情報 · Workers KV</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30L42 17L68 30L42 43Z M16 42L42 55L68 42 M16 54L42 67L68 54"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">開催情報</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Workers KV</text>
+</g>
+<g id="cf_worker_form" transform="translate(324 317)"><title>受付サイト · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">受付サイト</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="cf_worker_signup" transform="translate(532 436)"><title>申込 API · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込 API</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="x_user" transform="translate(96 317)"><title>申込者</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="25"/><ellipse cx="42" cy="42" rx="12" ry="25"/><path d="M17 42H67 M20 30H64 M20 54H64 M42 17V67"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込者</text>
+</g>
+</g></svg>

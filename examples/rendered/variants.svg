@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1570" viewBox="0 0 2400 1570" font-family="Arial, 'Noto Sans CJK JP', sans-serif">
+<title>Cloudflare の3構成と自前の k3s</title>
+<rect width="2400" height="1570" fill="#fff"/>
+<rect x="64" y="44" width="8" height="50" fill="#087cba"/>
+<text x="95" y="86" font-size="44" font-weight="700" fill="#102e43">イベントアプリの構成図</text>
+<text x="2336" y="83" text-anchor="end" font-size="23" font-weight="500" fill="#456071">Cloudflare の3構成と自前の k3s</text>
+<path d="M64 132H2336 M1200 163V1514 M64 856H2336" stroke="#d8e4eb" stroke-width="2" fill="none"/>
+<g id="panel-cf-web">
+<text x="64" y="207" font-size="30" font-weight="700" fill="#087cba">01</text>
+<text x="128" y="207" font-size="32" font-weight="700" fill="#112f45">申込フォーム</text>
+<text x="128" y="246" font-size="22" fill="#405c71">画面と登録処理を分け、申込は D1、表示情報は KV に保存。</text>
+<g transform="translate(195.10 280.00) scale(0.889610)">
+<title>構成図</title><rect id="cf-web-canvas" width="944" height="616" fill="#fff"/>
+<g id="cf-web-boundaries">
+<g id="cf-web-g_cloud"><rect x="242" y="36" width="664" height="544" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(242 36) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="285" y="59" font-size="17" font-weight="500" fill="#253441" text-anchor="start">Cloudflare</text>
+</g>
+<g id="cf-web-g_store"><rect x="682" y="96" width="200" height="459" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(682 96) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="725" y="119" font-size="17" font-weight="500" fill="#253441" text-anchor="start">データの保存先</text>
+</g>
+</g><g id="cf-web-connections">
+<g><title>x_user --&gt; cf_worker_form HTTPS</title>
+<path d="M138 317L282 317" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M282 317 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_signup --&gt; cf_kv_signup_INFO INFO</title>
+<path d="M574 450L657 450L657 436L740 436" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M740 436 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_form --&gt; cf_assets_form ASSETS</title>
+<path d="M366 303L428 303L428 198L490 198" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M490 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_form --&gt; cf_worker_signup API</title>
+<path d="M366 331L428 331L428 436L490 436" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M490 436 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_signup --&gt; cf_d1_entries DB</title>
+<path d="M574 422L657 422L657 198L740 198" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M740 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+</g><g id="cf-web-edgeLabels">
+<rect x="175" y="292" width="62" height="20" fill="#fff"/>
+<text x="206" y="307" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">HTTPS</text>
+<rect x="593" y="425" width="45" height="20" fill="#fff"/>
+<text x="615" y="440" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">INFO</text>
+<rect x="349" y="240" width="72" height="20" fill="#fff"/>
+<text x="385" y="255" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">ASSETS</text>
+<rect x="442" y="411" width="35" height="20" fill="#fff"/>
+<text x="459" y="426" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">API</text>
+<rect x="600" y="397" width="30" height="20" fill="#fff"/>
+<text x="615" y="412" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">DB</text>
+</g><g id="cf-web-resources">
+<g id="cf-web-cf_assets_form" transform="translate(532 198)"><title>画面ファイル · Static Assets</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="20" width="54" height="44" rx="4"/><path d="M15 32H69 M28 43H55 M28 52H44"/><path stroke-width="3" d="M22 26h.1 M28 26h.1 M34 26h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">画面ファイル</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Static Assets</text>
+</g>
+<g id="cf-web-cf_d1_entries" transform="translate(782 198)"><title>申込台帳 · D1</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="42" cy="23" rx="22" ry="8"/><path d="M20 23V61C20 72 64 72 64 61V23 M20 36C20 47 64 47 64 36 M20 49C20 60 64 60 64 49"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込台帳</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">D1</text>
+</g>
+<g id="cf-web-cf_kv_signup_INFO" transform="translate(782 436)"><title>開催情報 · Workers KV</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30L42 17L68 30L42 43Z M16 42L42 55L68 42 M16 54L42 67L68 54"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">開催情報</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Workers KV</text>
+</g>
+<g id="cf-web-cf_worker_form" transform="translate(324 317)"><title>受付サイト · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">受付サイト</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="cf-web-cf_worker_signup" transform="translate(532 436)"><title>申込 API · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込 API</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="cf-web-x_user" transform="translate(96 317)"><title>申込者</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="25"/><ellipse cx="42" cy="42" rx="12" ry="25"/><path d="M17 42H67 M20 30H64 M20 54H64 M42 17V67"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込者</text>
+</g>
+</g>
+</g></g>
+<g id="panel-cf-live">
+<text x="1234" y="207" font-size="30" font-weight="700" fill="#087cba">02</text>
+<text x="1298" y="207" font-size="32" font-weight="700" fill="#112f45">ライブクイズ</text>
+<text x="1298" y="246" font-size="22" fill="#405c71">同じ部屋の接続をまとめ、進行と得点を部屋ごとに管理。</text>
+<g transform="translate(1308.02 280.00) scale(1.007353)">
+<title>構成図</title><rect id="cf-live-canvas" width="947" height="544" fill="#fff"/>
+<g id="cf-live-boundaries">
+<g id="cf-live-g_cloud"><rect x="242" y="36" width="667" height="472" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(242 36) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="285" y="59" font-size="17" font-weight="500" fill="#253441" text-anchor="start">Cloudflare</text>
+</g>
+<g id="cf-live-g_room"><rect x="496" y="262" width="389" height="221" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(496 262) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="539" y="285" font-size="17" font-weight="500" fill="#253441" text-anchor="start">部屋ごとに1つ</text>
+</g>
+</g><g id="cf-live-connections">
+<g><title>cf_do_live_Room &lt;--&gt; x_state 進行と得点</title>
+<path d="M630 364L761 364" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M761 364 l-12 -6 v12 Z" fill="#17212b"/>
+<path d="M630 364 l12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>x_host --&gt; cf_worker_live WSS</title>
+<path d="M138 142L216 142L216 237L295 237" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M295 237 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>x_players --&gt; cf_worker_live WSS</title>
+<path d="M138 361L216 361L216 265L295 265" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M295 265 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_live --&gt; cf_do_live_Room ROOMS</title>
+<path d="M379 265L462 265L462 364L546 364" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M546 364 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_live --&gt; cf_assets_live ASSETS</title>
+<path d="M379 237L513 237L513 138L648 138" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M648 138 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+</g><g id="cf-live-edgeLabels">
+<rect x="655" y="339" width="81" height="20" fill="#fff"/>
+<text x="695" y="354" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">進行と得点</text>
+<rect x="156" y="117" width="43" height="20" fill="#fff"/>
+<text x="177" y="132" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">WSS</text>
+<rect x="156" y="336" width="43" height="20" fill="#fff"/>
+<text x="177" y="351" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">WSS</text>
+<rect x="388" y="240" width="64" height="20" fill="#fff"/>
+<text x="420" y="255" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">ROOMS</text>
+<rect x="544" y="113" width="72" height="20" fill="#fff"/>
+<text x="580" y="128" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">ASSETS</text>
+</g><g id="cf-live-resources">
+<g id="cf-live-cf_assets_live" transform="translate(690 138)"><title>クイズ画面 · Static Assets</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="20" width="54" height="44" rx="4"/><path d="M15 32H69 M28 43H55 M28 52H44"/><path stroke-width="3" d="M22 26h.1 M28 26h.1 M34 26h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">クイズ画面</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Static Assets</text>
+</g>
+<g id="cf-live-cf_do_live_Room" transform="translate(588 364)"><title>出題と採点 · Durable Objects</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18H51Q56 18 56 23V41Q56 46 51 46H35L23 55V46H20Q15 46 15 41V23Q15 18 20 18Z M62 33H64Q69 33 69 38V54Q69 59 64 59H61V67L49 59H39Q34 59 34 54V53"/><path stroke-width="4" d="M26 32h.1 M35 32h.1 M44 32h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">出題と採点</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Durable Objects</text>
+</g>
+<g id="cf-live-cf_worker_live" transform="translate(337 251)"><title>接続の振り分け · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">接続の振り分け</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="cf-live-x_host" transform="translate(96 142)"><title>司会者</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="20" width="54" height="44" rx="4"/><path d="M15 32H69 M28 43H55 M28 52H44"/><path stroke-width="3" d="M22 26h.1 M28 26h.1 M34 26h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">司会者</text>
+</g>
+<g id="cf-live-x_players" transform="translate(96 361)"><title>参加者</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="25"/><ellipse cx="42" cy="42" rx="12" ry="25"/><path d="M17 42H67 M20 30H64 M20 54H64 M42 17V67"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">参加者</text>
+</g>
+<g id="cf-live-x_state" transform="translate(803 364)"><title>SQLite</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="42" cy="23" rx="22" ry="8"/><path d="M20 23V61C20 72 64 72 64 61V23 M20 36C20 47 64 47 64 36 M20 49C20 60 64 60 64 49"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">SQLite</text>
+</g>
+</g>
+</g></g>
+<g id="panel-cf-photos">
+<text x="64" y="922" font-size="30" font-weight="700" fill="#087cba">03</text>
+<text x="128" y="922" font-size="32" font-weight="700" fill="#112f45">写真投稿</text>
+<text x="128" y="961" font-size="22" fill="#405c71">写真は R2 に保存し、一覧の更新はキュー経由で後から実行。</text>
+<g transform="translate(60.00 995.78) scale(0.838369)">
+<title>構成図</title><rect id="cf-photos-canvas" width="1324" height="616" fill="#fff"/>
+<g id="cf-photos-boundaries">
+<g id="cf-photos-g_async"><rect x="674" y="96" width="588" height="459" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(674 96) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="717" y="119" font-size="17" font-weight="500" fill="#253441" text-anchor="start">保存後の非同期処理</text>
+</g>
+<g id="cf-photos-g_cloud"><rect x="242" y="36" width="1044" height="544" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(242 36) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="285" y="59" font-size="17" font-weight="500" fill="#253441" text-anchor="start">Cloudflare</text>
+</g>
+</g><g id="cf-photos-connections">
+<g><title>cf_worker_upload --&gt; cf_r2_photos FILES</title>
+<path d="M366 317L486 317" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M486 317 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>x_user --&gt; cf_worker_upload HTTPS</title>
+<path d="M138 317L282 317" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M282 317 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_r2_photos -.-&gt; cf_queue_events 作成通知</title>
+<path d="M570 317L718 317" fill="none" stroke="#17212b" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M718 317 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_queue_events -.-&gt; cf_queue_failed 再試行上限</title>
+<path d="M802 303L866 303L866 198L930 198" fill="none" stroke="#17212b" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M930 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_queue_events -.-&gt; cf_worker_indexer 配信</title>
+<path d="M802 331L866 331L866 436L930 436" fill="none" stroke="#17212b" stroke-width="2.6" stroke-dasharray="7 5"/>
+<path d="M930 436 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>cf_worker_indexer --&gt; cf_d1_gallery DB</title>
+<path d="M1014 436L1076 436L1076 317L1138 317" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M1138 317 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+</g><g id="cf-photos-edgeLabels">
+<rect x="398" y="292" width="56" height="20" fill="#fff"/>
+<text x="426" y="307" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">FILES</text>
+<rect x="175" y="292" width="62" height="20" fill="#fff"/>
+<text x="206" y="307" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">HTTPS</text>
+<rect x="603" y="292" width="66" height="20" fill="#fff"/>
+<text x="636" y="307" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">作成通知</text>
+<rect x="779" y="240" width="81" height="20" fill="#fff"/>
+<text x="819" y="255" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">再試行上限</text>
+<rect x="880" y="411" width="37" height="20" fill="#fff"/>
+<text x="898" y="426" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">配信</text>
+<rect x="1092" y="292" width="30" height="20" fill="#fff"/>
+<text x="1107" y="307" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">DB</text>
+</g><g id="cf-photos-resources">
+<g id="cf-photos-cf_d1_gallery" transform="translate(1180 317)"><title>写真の一覧 · D1</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="42" cy="23" rx="22" ry="8"/><path d="M20 23V61C20 72 64 72 64 61V23 M20 36C20 47 64 47 64 36 M20 49C20 60 64 60 64 49"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">写真の一覧</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">D1</text>
+</g>
+<g id="cf-photos-cf_queue_events" transform="translate(760 317)"><title>作成イベント · Queues</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13 28H71 M13 56H71 M12 42H23 M18 37L23 42L18 47 M61 42H72 M67 37L72 42L67 47"/><rect x="29" y="34" width="10" height="16" rx="1"/><rect x="44" y="34" width="10" height="16" rx="1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">作成イベント</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Queues</text>
+</g>
+<g id="cf-photos-cf_queue_failed" transform="translate(972 198)"><title>失敗用キュー · Queues</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M13 28H71 M13 56H71 M12 42H23 M18 37L23 42L18 47 M61 42H72 M67 37L72 42L67 47"/><rect x="29" y="34" width="10" height="16" rx="1"/><rect x="44" y="34" width="10" height="16" rx="1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">失敗用キュー</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Queues</text>
+</g>
+<g id="cf-photos-cf_r2_photos" transform="translate(528 317)"><title>写真の本体 · R2</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M23 23L16 48V60Q16 64 20 64H64Q68 64 68 60V48L61 23Q60 20 57 20H27Q24 20 23 23Z M16 48H68 M24 56H39"/><circle cx="59" cy="56" r="1.5"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">写真の本体</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">R2</text>
+</g>
+<g id="cf-photos-cf_worker_indexer" transform="translate(972 436)"><title>一覧の更新 · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">一覧の更新</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="cf-photos-cf_worker_upload" transform="translate(324 317)"><title>画像受付 · Worker</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L13 42L28 56 M56 28L71 42L56 56 M49 18L35 66"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">画像受付</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Worker</text>
+</g>
+<g id="cf-photos-x_user" transform="translate(96 317)"><title>投稿者</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="25"/><ellipse cx="42" cy="42" rx="12" ry="25"/><path d="M17 42H67 M20 30H64 M20 54H64 M42 17V67"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">投稿者</text>
+</g>
+</g>
+</g></g>
+<g id="panel-k3s-signup">
+<text x="1234" y="922" font-size="30" font-weight="700" fill="#087cba">04</text>
+<text x="1298" y="922" font-size="32" font-weight="700" fill="#112f45">自前の k3s で申込受付</text>
+<text x="1298" y="961" font-size="22" fill="#405c71">Traefik で画面と API を振り分け、申込台帳は PostgreSQL に保存。</text>
+<g transform="translate(1230.00 1017.81) scale(0.751015)">
+<title>構成図</title><rect id="k3s-signup-canvas" width="1478" height="629" fill="#fff"/>
+<g id="k3s-signup-boundaries">
+<g id="k3s-signup-g_cluster"><rect x="242" y="36" width="1198" height="557" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(242 36) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="285" y="59" font-size="17" font-weight="500" fill="#253441" text-anchor="start">k3s / campus</text>
+</g>
+<g id="k3s-signup-g_front"><rect x="478" y="96" width="395" height="221" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(478 96) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="521" y="119" font-size="17" font-weight="500" fill="#253441" text-anchor="start">Web</text>
+</g>
+<g id="k3s-signup-g_signup"><rect x="470" y="347" width="412" height="221" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(470 347) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="513" y="370" font-size="17" font-weight="500" fill="#253441" text-anchor="start">申込処理</text>
+</g>
+<g id="k3s-signup-g_storage"><rect x="970" y="221" width="446" height="221" stroke="#a7b1bb" stroke-width="1.8" stroke-dasharray="9 7" fill="none"/>
+<g transform="translate(970 221) scale(0.404762)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M25 57a11 11 0 0 1-1-22 18 18 0 0 1 34 1 11 11 0 0 1 1 21Z"/></g></g>
+<text x="1013" y="244" font-size="17" font-weight="500" fill="#253441" text-anchor="start">データベース</text>
+</g>
+</g><g id="k3s-signup-connections">
+<g><title>k_campus_Service_web --&gt; k_campus_Deployment_web selector</title>
+<path d="M615 198L749 198" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M749 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>k_campus_Service_api --&gt; k_campus_Deployment_api selector</title>
+<path d="M616 449L758 449" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M758 449 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>x_user --&gt; k_campus_Ingress_edge HTTPS</title>
+<path d="M138 323L282 323" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M282 323 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>k_campus_Service_db --&gt; k_campus_StatefulSet_db selector</title>
+<path d="M1124 323L1283 323" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M1283 323 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>k_campus_Ingress_edge --&gt; k_campus_Service_web / :80</title>
+<path d="M366 309L448 309L448 198L531 198" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M531 198 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>k_campus_Ingress_edge --&gt; k_campus_Service_api /api :80</title>
+<path d="M366 337L449 337L449 449L532 449" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M532 449 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+<g><title>k_campus_Deployment_api --&gt; k_campus_Service_db SQL</title>
+<path d="M842 449L941 449L941 323L1040 323" fill="none" stroke="#17212b" stroke-width="2.6"/>
+<path d="M1040 323 l-12 -6 v12 Z" fill="#17212b"/>
+</g>
+</g><g id="k3s-signup-edgeLabels">
+<rect x="646" y="173" width="73" height="20" fill="#fff"/>
+<text x="682" y="188" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">selector</text>
+<rect x="651" y="424" width="73" height="20" fill="#fff"/>
+<text x="687" y="439" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">selector</text>
+<rect x="175" y="298" width="62" height="20" fill="#fff"/>
+<text x="206" y="313" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">HTTPS</text>
+<rect x="1167" y="298" width="73" height="20" fill="#fff"/>
+<text x="1203" y="313" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">selector</text>
+<rect x="387" y="284" width="40" height="20" fill="#fff"/>
+<text x="407" y="299" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">/ :80</text>
+<rect x="376" y="312" width="62" height="20" fill="#fff"/>
+<text x="407" y="327" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">/api :80</text>
+<rect x="974" y="298" width="40" height="20" fill="#fff"/>
+<text x="994" y="313" font-size="14" font-weight="500" fill="#354959" text-anchor="middle">SQL</text>
+</g><g id="k3s-signup-resources">
+<g id="k3s-signup-k_campus_Deployment_api" transform="translate(800 449)"><title>Go API · Deployment</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="18" width="48" height="48" rx="3"/><path d="M18 34H66 M18 50H66 M48 26H59 M48 42H59 M48 58H59"/><path stroke-width="3" d="M25 26h.1 M31 26h.1 M37 26h.1 M25 42h.1 M31 42h.1 M37 42h.1 M25 58h.1 M31 58h.1 M37 58h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">Go API</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Deployment</text>
+</g>
+<g id="k3s-signup-k_campus_Deployment_web" transform="translate(791 198)"><title>受付画面 · Deployment</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="20" width="54" height="44" rx="4"/><path d="M15 32H69 M28 43H55 M28 52H44"/><path stroke-width="3" d="M22 26h.1 M28 26h.1 M34 26h.1"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">受付画面</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Deployment</text>
+</g>
+<g id="k3s-signup-k_campus_Ingress_edge" transform="translate(324 323)"><title>Traefik · Ingress</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M15 42H31Q40 42 40 33V31Q40 24 49 24H67 M31 42Q40 42 40 51V53Q40 60 49 60H67 M59 16L67 24L59 32 M59 52L67 60L59 68"/><circle cx="20" cy="42" r="4.5" fill="#087cba"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">Traefik</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Ingress</text>
+</g>
+<g id="k3s-signup-k_campus_Service_api" transform="translate(574 449)"><title>api · Service · 80 → 8080</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="31" y="16" width="22" height="13" rx="2"/><path d="M42 29V54 M20 54V41H64V54"/><rect x="13" y="54" width="14" height="13" rx="2"/><rect x="35" y="54" width="14" height="13" rx="2"/><rect x="57" y="54" width="14" height="13" rx="2"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">api</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Service · 80 → 8080</text>
+</g>
+<g id="k3s-signup-k_campus_Service_db" transform="translate(1082 323)"><title>db · Service · 5432 → 5432</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="31" y="16" width="22" height="13" rx="2"/><path d="M42 29V54 M20 54V41H64V54"/><rect x="13" y="54" width="14" height="13" rx="2"/><rect x="35" y="54" width="14" height="13" rx="2"/><rect x="57" y="54" width="14" height="13" rx="2"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">db</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Service · 5432 → 5432</text>
+</g>
+<g id="k3s-signup-k_campus_Service_web" transform="translate(573 198)"><title>web · Service · 80 → 80</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="31" y="16" width="22" height="13" rx="2"/><path d="M42 29V54 M20 54V41H64V54"/><rect x="13" y="54" width="14" height="13" rx="2"/><rect x="35" y="54" width="14" height="13" rx="2"/><rect x="57" y="54" width="14" height="13" rx="2"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">web</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">Service · 80 → 80</text>
+</g>
+<g id="k3s-signup-k_campus_StatefulSet_db" transform="translate(1325 323)"><title>PostgreSQL · StatefulSet</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="42" cy="23" rx="22" ry="8"/><path d="M20 23V61C20 72 64 72 64 61V23 M20 36C20 47 64 47 64 36 M20 49C20 60 64 60 64 49"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">PostgreSQL</text>
+<text x="0" y="86" font-size="14" font-weight="400" fill="#526479" text-anchor="middle">StatefulSet</text>
+</g>
+<g id="k3s-signup-x_user" transform="translate(96 323)"><title>申込者</title>
+<g transform="translate(-42 -42) scale(1.000000)"><rect width="84" height="84" fill="#087cba"/><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="25"/><ellipse cx="42" cy="42" rx="12" ry="25"/><path d="M17 42H67 M20 30H64 M20 54H64 M42 17V67"/></g></g>
+<text x="0" y="68" font-size="18" font-weight="600" fill="#172634" text-anchor="middle">申込者</text>
+</g>
+</g>
+</g></g>
+</svg>

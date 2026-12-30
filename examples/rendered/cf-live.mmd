@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph g_cloud ["Cloudflare"]
+    cf_assets_live["クイズ画面 · Static Assets"]
+    cf_worker_live["接続の振り分け · Worker"]
+    subgraph g_room ["部屋ごとに1つ"]
+      cf_do_live_Room["出題と採点 · Durable Objects"]
+      x_state[("SQLite")]
+    end
+  end
+  x_host["司会者"]
+  x_players(["参加者"])
+  cf_do_live_Room <-->|"進行と得点"| x_state
+  cf_worker_live -->|"ASSETS"| cf_assets_live
+  cf_worker_live -->|"ROOMS"| cf_do_live_Room
+  x_host -->|"WSS"| cf_worker_live
+  x_players -->|"WSS"| cf_worker_live
+  style g_cloud fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  style g_room fill:#ffffff,stroke:#9eabb6,stroke-width:2px,stroke-dasharray:6 5,color:#293441
+  classDef tile fill:#087cb9,stroke:#09669a,color:#ffffff
+  class cf_assets_live,cf_do_live_Room,cf_worker_live,x_host,x_players,x_state tile

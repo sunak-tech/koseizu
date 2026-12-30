@@ -1,0 +1,20 @@
+architecture-beta
+  group g_cloud(cloud)[Cloudflare]
+  service cf_assets_live(internet)[クイズ画面 · Static Assets] in g_cloud
+  service cf_worker_live(server)[接続の振り分け · Worker] in g_cloud
+  group g_room(cloud)[部屋ごとに1つ] in g_cloud
+  service cf_do_live_Room(server)[出題と採点 · Durable Objects] in g_room
+  service x_state(database)[SQLite] in g_room
+  service x_host(internet)[司会者]
+  service x_players(internet)[参加者]
+  %% cf_do_live_Room <--> x_state : 進行と得点
+  cf_do_live_Room:R <--> L:x_state
+  %% cf_worker_live --> cf_assets_live : ASSETS
+  cf_worker_live:R --> L:cf_assets_live
+  %% cf_worker_live --> cf_do_live_Room : ROOMS
+  cf_worker_live:R --> L:cf_do_live_Room
+  %% x_host --> cf_worker_live : WSS
+  x_host:R --> L:cf_worker_live
+  %% x_players --> cf_worker_live : WSS
+  x_players:R --> L:cf_worker_live
+  align column x_host x_players

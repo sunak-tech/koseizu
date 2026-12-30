@@ -1,0 +1,24 @@
+# R2 で object-create 通知を events キューへ送る設定を別途行う想定。
+# 写真本体は R2 にのみ保存し、D1 には一覧用のメタデータを記録する。
+nodes:
+  x_user: 投稿者
+icons:
+  x_user: internet
+rename:
+  cf_worker_upload: 画像受付
+  cf_r2_photos: 写真の本体
+  cf_queue_events: 作成イベント
+  cf_queue_failed: 失敗用キュー
+  cf_worker_indexer: 一覧の更新
+  cf_d1_gallery: 写真の一覧
+groups:
+  g_cloud:
+    title: Cloudflare
+    nodes: [cf_worker_upload, cf_r2_photos]
+  g_async:
+    title: 保存後の非同期処理
+    parent: g_cloud
+    nodes: [cf_queue_events, cf_queue_failed, cf_worker_indexer, cf_d1_gallery]
+links:
+  - {from: x_user, to: cf_worker_upload, label: HTTPS}
+  - {from: cf_r2_photos, to: cf_queue_events, label: 作成通知, arrow: async}

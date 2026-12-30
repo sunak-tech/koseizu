@@ -1,0 +1,20 @@
+services:
+  web:
+    image: nginx:alpine
+    ports: ["127.0.0.1:8000:80"]
+    depends_on: [api]
+    networks: [front]
+  api:
+    image: example/api:1
+    depends_on:
+      db:
+        condition: service_started
+    networks:
+      front: {}
+      back: {}
+  db:
+    image: postgres:16
+    networks: [back]
+networks:
+  front: {}
+  back: {}

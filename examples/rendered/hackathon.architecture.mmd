@@ -1,0 +1,31 @@
+architecture-beta
+  group g_cluster(cloud)[k3s / demo]
+  group g_app(cloud)[Backend] in g_cluster
+  service k_demo_Deployment_api(server)[Go API · Deployment] in g_app
+  service k_demo_Service_api(server)[API · Service · 80 → 8080] in g_app
+  service k_demo_IngressRoute_edge(cloud)[Traefik · IngressRoute] in g_cluster
+  group g_data(cloud)[Data services]
+  service x_cache(database)[Redis] in g_data
+  service x_db(database)[PostgreSQL] in g_data
+  service x_files(disk)[Object Storage] in g_data
+  group g_edge(cloud)[Cloudflare]
+  service x_pages(server)[Pages] in g_edge
+  service x_tunnel(cloud)[Tunnel] in g_edge
+  service x_browser(internet)[Browser]
+  %% k_demo_Deployment_api --> x_cache : Cache
+  k_demo_Deployment_api:R --> L:x_cache
+  %% k_demo_Deployment_api <--> x_db : SQL
+  k_demo_Deployment_api:R <--> L:x_db
+  %% k_demo_Deployment_api --> x_files : S3 API
+  k_demo_Deployment_api:R --> L:x_files
+  %% k_demo_IngressRoute_edge --> k_demo_Service_api : /api :80
+  k_demo_IngressRoute_edge:R --> L:k_demo_Service_api
+  %% k_demo_Service_api --> k_demo_Deployment_api : selector
+  k_demo_Service_api:R --> L:k_demo_Deployment_api
+  %% x_browser --> x_pages : Web UI
+  x_browser:R --> L:x_pages
+  %% x_browser --> x_tunnel : HTTPS
+  x_browser:R --> L:x_tunnel
+  x_tunnel:R --> L:k_demo_IngressRoute_edge
+  align column x_pages x_tunnel
+  align column x_cache x_db x_files
